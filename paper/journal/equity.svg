@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" role="img" aria-label="模擬帳戶淨值 1,000.00 美元，目標 1,100，停損線 800">
+<line x1="58" x2="764" y1="29.5" y2="29.5" stroke="#2f9e6e" stroke-width="1" stroke-dasharray="5 5"/>
+<text x="772" y="33.5" fill="#2f9e6e" font-family="system-ui,sans-serif" font-size="12">目標 $1,100</text>
+<line x1="58" x2="764" y1="105.8" y2="105.8" stroke="#8a8f98" stroke-width="1" stroke-dasharray="5 5"/>
+<text x="772" y="109.8" fill="#8a8f98" font-family="system-ui,sans-serif" font-size="12">起點 $1,000</text>
+<line x1="58" x2="764" y1="258.5" y2="258.5" stroke="#d1495b" stroke-width="1" stroke-dasharray="5 5"/>
+<text x="772" y="262.5" fill="#d1495b" font-family="system-ui,sans-serif" font-size="12">停損 $800</text>
+<text x="58.0" y="292" fill="#8a8f98" text-anchor="start" font-family="system-ui,sans-serif" font-size="12">12/28</text>
+<text x="234.5" y="292" fill="#8a8f98" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12">01/05</text>
+<text x="411.0" y="292" fill="#8a8f98" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12">01/13</text>
+<text x="587.5" y="292" fill="#8a8f98" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12">01/21</text>
+<text x="764.0" y="292" fill="#8a8f98" text-anchor="end" font-family="system-ui,sans-serif" font-size="12">01/28</text>
+<path d="M58.0,105.8" fill="none" stroke="#c08a1e" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="58.0" cy="105.8" r="4" fill="#c08a1e"/></svg>
