@@ -79,6 +79,17 @@ def test_no_look_ahead(data):
         assert [(o["time"], o["event"], o["level"]) for o in part["orders"]] == [(o["time"], o["event"], o["level"]) for o in full["orders"] if o["time"] <= t]
 
 
+def test_every_fill_had_an_order_resting(data):
+    b, w = data
+    res = replay(b, FREE, h1_hist=w)
+    log, fills = res["orders"], [o for o in res["orders"] if o["event"] == "成交"]
+    assert [o["trade"] for o in fills] == [q["id"] for q in res["trades"]] and len(fills) >= 5
+    for o, q in zip(fills, res["trades"]):
+        before = log[log.index(o) - 1]                       # the order as last placed or moved
+        assert before["event"] in ("掛單", "改單") and before["dir"] == q["dir"] and before["time"] <= b.index[q["entry_i"]]
+        assert abs(before["level"] - q["level"]) < 0.25 * 30 and abs(before["stop"] - q["init_stop"]) < 0.5 * 30
+
+
 def test_account_target_and_stop(data):
     b, w = data
     base = replace(FREE, balance=1000.0, risk_pct=3.0, max_lots=0.3)

@@ -64,6 +64,7 @@ def trade_rows(res: dict, notes: dict) -> list[dict]:
             "init_stop": round(q["init_stop"], 2), "risk_usd": round(q["risk"] * q["oz"], 2),
             "exit_time": None if is_open else _iso(idx[q["exit_i"]] + q15), "exit": None if is_open else round(q["exit"], 2),
             "reason": REASON.get(q["reason"], q["reason"]), "usd": None if is_open else round(q["usd"], 2), "R": None if is_open else round(q["R"], 2),
+            "open_usd": round(q["open_usd"], 2) if is_open else None, "open_R": round(q["open_R"], 2) if is_open else None,
             "mfe_R": round(q["mfe_R"], 2), "mae_R": round(q["mae_R"], 2),
             "hours": round(((last if is_open else q["exit_i"]) - q["entry_i"] + 1) / 4, 1), "nights": q["nights"],
             "stop_now": round(q["stop"], 2) if is_open else None, "equity_after": None if q["_eq"] is None else round(q["_eq"], 2),
@@ -137,7 +138,7 @@ def write_journal(res: dict, out: Path, folder: Path) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     plan, st, notes = res["plan"], res["state"], _review(folder)
     rows = trade_rows(res, notes)
-    orders = [dict(o, time=_iso(o["time"]), level=round(o["level"], 2), stop=round(o["stop"], 2)) for o in res["orders"]]
+    orders = [dict(o, n=k, time=_iso(o["time"]), level=round(o["level"], 2), stop=round(o["stop"], 2)) for k, o in enumerate(res["orders"], 1)]
     days = [dict(d, note=notes["days"].get(d["day"], "")) for d in daily_log(res)]
     pts = equity_points(res["equity"], plan.start_utc, plan.balance)
     closed = [r for r in rows if r["reason"] != "持倉中"]
@@ -147,7 +148,28 @@ def write_journal(res: dict, out: Path, folder: Path) -> dict:
              "best_usd": max((r["usd"] for r in closed), default=None), "worst_usd": min((r["usd"] for r in closed), default=None),
              "low_equity": round(min([plan.balance] + [p[1] for p in pts]), 2)}
     order = None if st["order"] is None else {k: (round(v, 2) if isinstance(v, float) else v) for k, v in st["order"].items()}
+    summary = {
+        "headline": head, "equity": round(st["equity"], 2), "pnl": round(st["equity"] - plan.balance, 2), "start_balance": plan.balance,
+        "target_equity": plan.balance + plan.target_usd, "stop_equity": plan.balance - plan.stop_usd,
+        "to_target": round(max(plan.balance + plan.target_usd - st["equity"], 0.0), 2), "closed_n": len(closed), "wins": len(wins),
+        "sum_R": stats["sum_R"], "open_n": len(rows) - len(closed), "price": round(st["price"], 2), "asof": _iso(st["asof"]),
+        "start": _iso(plan.start_utc), "end": _iso(plan.end_utc), "low_equity": stats["low_equity"], "done": None if st["done"] is None else REASON[st["done"]["why"]],
+        "waiting_for": st["no_order_why"], "provisional": st.get("provisional", 0),
+        "days_left": max(0, int(np.ceil((pd.Timestamp(plan.end_utc) - pd.Timestamp(st.get("run_at") or st["asof"])) / pd.Timedelta(days=1)))),
+    }
+    now_rows = [{"kind": "持倉", "what": f"{WORD[r['dir']]} {r['lots']:.2f} 手", "dir": r["dir"], "lots": r["lots"], "price": r["entry"], "stop": r["stop_now"],
+                 "target_price": None if st["target_price"] is None else round(st["target_price"], 2), "risk_usd": r["risk_usd"], "since": r["entry_time"],
+                 "at_stop_usd": round(r["dir"] * (r["stop_now"] - r["entry"]) * r["lots"] * plan.oz_per_lot, 2), "usd": r["open_usd"], "R": r["open_R"], "trade": r["id"]} for r in rows if r["reason"] == "持倉中"]
+    if order:
+        now_rows.append({"kind": "掛單", "what": f"{'買進' if order['dir'] > 0 else '賣出'}停損單 {order['lots']:.2f} 手", "dir": order["dir"], "lots": order["lots"],
+                         "price": order["level"], "stop": order["stop"], "target_price": order.get("target_price"), "risk_usd": order["risk_usd"], "since": _iso(st["asof"]),
+                         "at_stop_usd": -order["risk_usd"], "usd": None, "R": None, "trade": None})
+    now_rows = [dict(r, n=k) for k, r in enumerate(now_rows, 1)]
+    od = (plan.extra or {}).get("odds", {})
+    odds = [{"who": w, "hit": round(100 * od[a]), "mid": round(100 * (1 - od[a] - od[b])), "lose": round(100 * od[b])}
+            for w, a, b in (("2017–2026 年", "hit", "lose"), ("只看 2026 年", "recent_hit", "recent_lose")) if a in od]
     state = {
+        "summary": summary, "now": now_rows, "odds": odds,
         "headline": head, "asof": _iso(st["asof"]), "run_at": _iso(st.get("run_at") or st["asof"]), "price": round(st["price"], 2),
         "equity": round(st["equity"], 2), "closed_usd": round(st["closed_usd"], 2), "open_usd": round(st["open_usd"], 2),
         "done": None if st["done"] is None else {"why": REASON[st["done"]["why"]], "time": _iso(st["done"]["time"])},
@@ -158,7 +180,8 @@ def write_journal(res: dict, out: Path, folder: Path) -> dict:
         "lessons": notes["lessons"], "events": [e for e in st.get("events", []) if pd.Timestamp(e["time"]) >= pd.Timestamp(plan.start_utc)],
         "skipped": [dict(x, time=_iso(x["time"])) for x in res["skipped"]],
     }
-    (out / "state.json").write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    body = ",\n".join(f"{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in state.items())      # one line per part: small, and git diffs stay readable
+    (out / "state.json").write_text("{\n" + body + "\n}\n", encoding="utf-8")
     (out / "equity.svg").write_text(svg(pts, plan), encoding="utf-8")
     _csv(out / "trades.csv", [dict(r, dir=WORD[r["dir"]]) for r in rows],
          [("id", "編號"), ("dir", "方向"), ("lots", "手數"), ("entry_time", "進場時間 UTC"), ("entry", "進場價"), ("init_stop", "初始停損"), ("risk_usd", "停損要虧 $"),
@@ -166,7 +189,7 @@ def write_journal(res: dict, out: Path, folder: Path) -> dict:
           ("hours", "持有小時"), ("nights", "過夜數"), ("equity_after", "平倉後淨值 $"), ("why", "進場理由"), ("note", "復盤筆記")])
     _csv(out / "orders.csv", [dict(o, dir="買進停損單" if o["dir"] > 0 else "賣出停損單") for o in orders],
          [("time", "時間 UTC"), ("event", "動作"), ("dir", "單別"), ("level", "掛單價"), ("stop", "停損"), ("lots", "手數"), ("trade", "對應交易"), ("why", "原因")])
-    _csv(out / "daily.csv", [dict(d, blocked="；".join(f"{b['why']} {b['h']}h" for b in d["blocked"])) for d in days],
+    _csv(out / "daily.csv", [dict(d, blocked="；".join(f"{b['why']}（{b['h']} 小時）" for b in d["blocked"])) for d in days],
          [("day", "交易日（美東 17:00 換日）"), ("open", "開"), ("high", "高"), ("low", "低"), ("close", "收"), ("setup_h", "條件到齊小時"), ("hours", "已開盤小時"),
           ("blocked", "沒掛單的主因"), ("note", "當天筆記")])
     (out / "README.md").write_text(_readme(state, plan), encoding="utf-8")
@@ -176,7 +199,7 @@ def write_journal(res: dict, out: Path, folder: Path) -> dict:
 def _readme(s: dict, plan) -> str:
     L = ["# 模擬操盤日誌", "",
          f"> **這是模擬帳戶，沒有真的下單。** 本金 ${plan.balance:,.0f}，從 {_t(plan.start_utc)} 到 {_t(plan.end_utc)}（UTC），目標 +${plan.target_usd:,.0f}，虧到 −${plan.stop_usd:,.0f} 就停。"
-         "規則在開始前就固定，見 [plan.json](../plan.json)；程式每次用真實報價重播，不會事後改單。", "",
+         "規則在開始前就固定，見 [plan.json](../plan.json)；程式每次用真實報價重播。最後幾小時先用第二個來源的暫定報價，等 Dukascopy 的正式報價到了就換掉；正式報價存下來之後不再改。", "",
          f"**{s['headline']}**", "", f"更新到 {_t(s['asof'])} UTC，金價 {s['price']:,.2f}"
          + (f"；最後 {s['provisional']} 根 15 分 K 是暫定報價" if s["provisional"] else ""), "", "![淨值](equity.svg)", ""]
     for n in s["notes"]:
@@ -205,7 +228,7 @@ def _readme(s: dict, plan) -> str:
     L += ["", "## 每天做了什麼", "", "| 交易日 | 收盤 | 高／低 | 條件到齊 | 沒掛單的主因 | 筆記 |", "|---|--:|---|--:|---|---|"]
     for d in s["days"][::-1]:
         L.append(f"| {d['day']} | {d['close']:,.2f} | {d['high']:,.2f}／{d['low']:,.2f} | {d['setup_h']}／{d['hours']} 小時 | "
-                 + ("、".join(f"{b['why']} {b['h']}h" for b in d["blocked"]) or "—") + f" | {d['note']} |")
+                 + ("；".join(f"{b['why']}（{b['h']} 小時）" for b in d["blocked"]) or "—") + f" | {d['note']} |")
     if s["lessons"]:
         L += ["", "## 復盤心得", ""] + [f"- {x}" for x in s["lessons"]]
     odds = (plan.extra or {}).get("odds", {})

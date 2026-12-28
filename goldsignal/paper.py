@@ -30,7 +30,7 @@ from .news import NewsMonitor
 from .plans import NY, SWAP_LONG_PCT, SWAP_SHORT_PCT, Clock, simulate_plan, size_position
 
 M15 = pd.Timedelta(minutes=15)
-REASON = {"stop": "停損", "trail": "移動停損", "eod": "16:45 檢查平倉", "account_target": "達到帳戶目標",
+REASON = {"stop": "停損", "trail": "移動停損", "eod": "收盤前檢查平倉", "account_target": "達到帳戶目標",
           "account_stop": "帳戶停損", "period_end": "期滿平倉", "open": "持倉中"}
 
 
@@ -211,14 +211,15 @@ def replay(m15: pd.DataFrame, plan: PaperPlan, h1_hist: pd.DataFrame | None = No
 
     def room_at(i: int, d: int) -> str | None:
         """Why an order decided at the close of bar i may not rest (None = it may)."""
-        live = [x for x in book.pos if x["entry_i"] <= i and (x["reason"] == "open" or x["exit_i"] >= i + 1)]
+        past = [x for x in book.pos if x["entry_i"] <= i]          # the order log asks about earlier bars too: later trades must not count
+        live = [x for x in past if x["reason"] == "open" or x["exit_i"] >= i + 1]
         if live:
             if r.max_open and len(live) >= r.max_open:
                 return f"已有 {len(live)} 張單"
             if r.same_dir and any(x["dir"] != d for x in live):
                 return "方向和持倉相反"
-        elif r.cooldown_when_flat and book.pos:
-            last = max(x["exit_i"] for x in book.pos)
+        elif r.cooldown_when_flat and past:
+            last = max(x["exit_i"] for x in past)
             if i < last + p.cooldown_bars + 1:
                 return "剛出場，冷卻 1 小時"
         return None
@@ -314,7 +315,15 @@ def replay(m15: pd.DataFrame, plan: PaperPlan, h1_hist: pd.DataFrame | None = No
     eq_i = np.arange(s0, last_i + 1)
     equity = pd.Series([book.equity(int(k)) for k in eq_i], index=m15.index[eq_i] + M15, dtype=float)
     live = book.open_at(n - 1) if book.done is None else []
+    for q in live:
+        q["open_usd"] = book.value(q, n - 1, "close")
+        q["open_R"] = q["open_usd"] / (q["risk"] * q["oz"])
     closed = sum(q["usd"] for q in book.pos if q["reason"] != "open")
+    if last_new:                                  # where the account goal is reached once this order fills (with what is open now)
+        oz = last_new["lots"] * plan.oz_per_lot
+        now_i = n - 1
+        both = [q for q in live] + [{"dir": last_new["dir"], "oz": oz, "entry": last_new["level"], "entry_i": now_i}]
+        last_new = dict(last_new, target_price=book.price_for(both, now_i, plan.target_usd - book.realized(now_i)))
     fl, tl = f.iloc[-1], t.iloc[-1]
     state = {
         "asof": m15.index[-1] + M15, "price": float(c[-1]), "equity": float(equity.iloc[-1]) if len(equity) else plan.balance,
@@ -375,7 +384,7 @@ def daily_log(res: dict) -> list[dict]:
         for k in m:
             if want[idx[k]] == 0:
                 w = _why_not(t.iloc[idx[k]], f.iloc[idx[k]], c[k] <= chi[k], c[k] >= clo[k], p, bool(next_ok[k])) or "—"
-                w = w.split("，")[0]
+                w = "ADX 超過 30，走太急" if "ADX" in w else w.split("，")[0]
                 reasons[w] = reasons.get(w, 0) + 1
         top = sorted(reasons.items(), key=lambda kv: -kv[1])[:2]
         b = bars.iloc[m]
