@@ -1,0 +1,829 @@
+{
+ "how": "$1,000, one month, goal +$100: how often would the live rules have made it? (docs/RESEARCH.md section 14)",
+ "setups": {
+  "the plan": {
+   "2017-2026": {
+    "hit": 0.494,
+    "lose": 0.337,
+    "lose_100": 0.134,
+    "lose_200": 0.041,
+    "mean": 17.1,
+    "median": 36.7,
+    "trades": 3.0,
+    "starts": 2581
+   },
+   "2023-2026": {
+    "hit": 0.525,
+    "lose": 0.287,
+    "lose_100": 0.115,
+    "lose_200": 0.037,
+    "mean": 25.8,
+    "median": 100.0,
+    "trades": 2.7,
+    "starts": 1016
+   }
+  },
+  "the plan, no target": {
+   "2017-2026": {
+    "hit": 0.251,
+    "lose": 0.434,
+    "lose_100": 0.152,
+    "lose_200": 0.047,
+    "mean": 30.2,
+    "median": 0.0,
+    "trades": 3.8,
+    "starts": 2581
+   },
+   "2023-2026": {
+    "hit": 0.265,
+    "lose": 0.375,
+    "lose_100": 0.123,
+    "lose_200": 0.039,
+    "mean": 40.6,
+    "median": 0.0,
+    "trades": 3.7,
+    "starts": 1016
+   }
+  },
+  "risk 5%, cap 10%": {
+   "2017-2026": {
+    "hit": 0.529,
+    "lose": 0.32,
+    "lose_100": 0.164,
+    "lose_200": 0.058,
+    "mean": 18.0,
+    "median": 100.0,
+    "trades": 2.9,
+    "starts": 2581
+   },
+   "2023-2026": {
+    "hit": 0.54,
+    "lose": 0.282,
+    "lose_100": 0.143,
+    "lose_200": 0.052,
+    "mean": 23.7,
+    "median": 100.0,
+    "trades": 2.7,
+    "starts": 1016
+   }
+  },
+  "gold 0.01 lot, never skipped": {
+   "2017-2026": {
+    "hit": 0.515,
+    "lose": 0.332,
+    "lose_100": 0.142,
+    "lose_200": 0.05,
+    "mean": 18.2,
+    "median": 100.0,
+    "trades": 3.0,
+    "starts": 2581
+   },
+   "2023-2026": {
+    "hit": 0.551,
+    "lose": 0.271,
+    "lose_100": 0.113,
+    "lose_200": 0.037,
+    "mean": 29.3,
+    "median": 100.0,
+    "trades": 2.7,
+    "starts": 1016
+   }
+  },
+  "gold 0.02 lot": {
+   "2017-2026": {
+    "hit": 0.56,
+    "lose": 0.298,
+    "lose_100": 0.246,
+    "lose_200": 0.17,
+    "mean": 6.5,
+    "median": 100.0,
+    "trades": 2.3,
+    "starts": 2581
+   },
+   "2023-2026": {
+    "hit": 0.548,
+    "lose": 0.281,
+    "lose_100": 0.208,
+    "lose_200": 0.161,
+    "mean": 9.2,
+    "median": 100.0,
+    "trades": 2.1,
+    "starts": 1016
+   }
+  },
+  "gold + silver, 0.01 lot each": {
+   "2017-2026": {
+    "hit": 0.565,
+    "lose": 0.363,
+    "lose_100": 0.207,
+    "lose_200": 0.091,
+    "mean": 12.9,
+    "median": 100.0,
+    "trades": 3.9,
+    "starts": 2581
+   },
+   "2023-2026": {
+    "hit": 0.603,
+    "lose": 0.303,
+    "lose_100": 0.195,
+    "lose_200": 0.099,
+    "mean": 20.7,
+    "median": 100.0,
+    "trades": 3.5,
+    "starts": 1016
+   }
+  }
+ },
+ "by_year": {
+  "2012": {
+   "hit": 0.475,
+   "lose": 0.425,
+   "lose_100": 0.113,
+   "lose_200": 0.079,
+   "mean": 7.8,
+   "median": 4.8,
+   "trades": 3.3,
+   "starts": 240
+  },
+  "2013": {
+   "hit": 0.674,
+   "lose": 0.209,
+   "lose_100": 0.033,
+   "lose_200": 0.0,
+   "mean": 54.7,
+   "median": 100.0,
+   "trades": 2.1,
+   "starts": 239
+  },
+  "2014": {
+   "hit": 0.381,
+   "lose": 0.335,
+   "lose_100": 0.084,
+   "lose_200": 0.042,
+   "mean": 12.1,
+   "median": 0.0,
+   "trades": 2.8,
+   "starts": 239
+  },
+  "2015": {
+   "hit": 0.372,
+   "lose": 0.402,
+   "lose_100": 0.071,
+   "lose_200": 0.021,
+   "mean": 6.7,
+   "median": 0.0,
+   "trades": 3.2,
+   "starts": 239
+  },
+  "2016": {
+   "hit": 0.287,
+   "lose": 0.292,
+   "lose_100": 0.092,
+   "lose_200": 0.0,
+   "mean": 2.6,
+   "median": 0.0,
+   "trades": 1.4,
+   "starts": 240
+  },
+  "2017": {
+   "hit": 0.571,
+   "lose": 0.267,
+   "lose_100": 0.113,
+   "lose_200": 0.058,
+   "mean": 30.6,
+   "median": 100.0,
+   "trades": 3.0,
+   "starts": 240
+  },
+  "2018": {
+   "hit": 0.4,
+   "lose": 0.517,
+   "lose_100": 0.263,
+   "lose_200": 0.054,
+   "mean": -10.5,
+   "median": -2.7,
+   "trades": 3.0,
+   "starts": 240
+  },
+  "2019": {
+   "hit": 0.318,
+   "lose": 0.577,
+   "lose_100": 0.13,
+   "lose_200": 0.0,
+   "mean": -16.0,
+   "median": -36.0,
+   "trades": 3.6,
+   "starts": 239
+  },
+  "2020": {
+   "hit": 0.438,
+   "lose": 0.354,
+   "lose_100": 0.233,
+   "lose_200": 0.075,
+   "mean": -2.9,
+   "median": 0.0,
+   "trades": 3.4,
+   "starts": 240
+  },
+  "2021": {
+   "hit": 0.531,
+   "lose": 0.339,
+   "lose_100": 0.0,
+   "lose_200": 0.0,
+   "mean": 33.5,
+   "median": 100.0,
+   "trades": 2.5,
+   "starts": 239
+  },
+  "2022": {
+   "hit": 0.674,
+   "lose": 0.167,
+   "lose_100": 0.151,
+   "lose_200": 0.096,
+   "mean": 40.3,
+   "median": 100.0,
+   "trades": 3.2,
+   "starts": 239
+  },
+  "2023": {
+   "hit": 0.396,
+   "lose": 0.442,
+   "lose_100": 0.1,
+   "lose_200": 0.054,
+   "mean": 9.3,
+   "median": 0.0,
+   "trades": 2.5,
+   "starts": 240
+  },
+  "2024": {
+   "hit": 0.567,
+   "lose": 0.271,
+   "lose_100": 0.138,
+   "lose_200": 0.05,
+   "mean": 26.3,
+   "median": 100.0,
+   "trades": 3.1,
+   "starts": 240
+  },
+  "2025": {
+   "hit": 0.561,
+   "lose": 0.151,
+   "lose_100": 0.059,
+   "lose_200": 0.0,
+   "mean": 45.6,
+   "median": 100.0,
+   "trades": 2.0,
+   "starts": 239
+  },
+  "2026": {
+   "hit": 0.489,
+   "lose": 0.352,
+   "lose_100": 0.197,
+   "lose_200": 0.056,
+   "mean": 6.8,
+   "median": 22.6,
+   "trades": 3.2,
+   "starts": 233
+  }
+ },
+ "paper_account": {
+  "2025/4-2026/11": {
+   "windows": 86,
+   "hit": 0.5,
+   "lose": 0.302,
+   "lose_100": 0.151,
+   "lose_200": 0.081,
+   "mean": 15.4,
+   "median": 56.5,
+   "trades": 3.1
+  },
+  "2026": {
+   "windows": 47,
+   "hit": 0.404,
+   "lose": 0.447,
+   "lose_100": 0.277,
+   "lose_200": 0.149,
+   "mean": -19.0,
+   "median": 0.0,
+   "trades": 3.3
+  }
+ },
+ "paper_windows": [
+  {
+   "start": "2025-04-07",
+   "trades": 0,
+   "usd": 0.0,
+   "end": "period_end"
+  },
+  {
+   "start": "2025-04-14",
+   "trades": 0,
+   "usd": 0.0,
+   "end": "period_end"
+  },
+  {
+   "start": "2025-04-21",
+   "trades": 0,
+   "usd": 0.0,
+   "end": "period_end"
+  },
+  {
+   "start": "2025-04-28",
+   "trades": 2,
+   "usd": 13.1,
+   "end": "period_end"
+  },
+  {
+   "start": "2025-05-05",
+   "trades": 4,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-05-12",
+   "trades": 4,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-05-19",
+   "trades": 4,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-05-26",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-06-02",
+   "trades": 6,
+   "usd": -65.0,
+   "end": "period_end"
+  },
+  {
+   "start": "2025-06-09",
+   "trades": 4,
+   "usd": -16.9,
+   "end": "period_end"
+  },
+  {
+   "start": "2025-06-16",
+   "trades": 1,
+   "usd": -16.7,
+   "end": "period_end"
+  },
+  {
+   "start": "2025-06-23",
+   "trades": 3,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-06-30",
+   "trades": 3,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-07-07",
+   "trades": 3,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-07-14",
+   "trades": 3,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-07-21",
+   "trades": 3,
+   "usd": -38.5,
+   "end": "period_end"
+  },
+  {
+   "start": "2025-07-28",
+   "trades": 5,
+   "usd": -57.2,
+   "end": "period_end"
+  },
+  {
+   "start": "2025-08-04",
+   "trades": 5,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-08-11",
+   "trades": 3,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-08-18",
+   "trades": 3,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-08-25",
+   "trades": 3,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-09-01",
+   "trades": 0,
+   "usd": 0.0,
+   "end": "period_end"
+  },
+  {
+   "start": "2025-09-08",
+   "trades": 0,
+   "usd": 0.0,
+   "end": "period_end"
+  },
+  {
+   "start": "2025-09-15",
+   "trades": 0,
+   "usd": 0.0,
+   "end": "period_end"
+  },
+  {
+   "start": "2025-09-22",
+   "trades": 0,
+   "usd": 0.0,
+   "end": "period_end"
+  },
+  {
+   "start": "2025-09-29",
+   "trades": 0,
+   "usd": 0.0,
+   "end": "period_end"
+  },
+  {
+   "start": "2025-10-06",
+   "trades": 0,
+   "usd": 0.0,
+   "end": "period_end"
+  },
+  {
+   "start": "2025-10-13",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-10-20",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-10-27",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-11-03",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-11-10",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-11-17",
+   "trades": 9,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-11-24",
+   "trades": 9,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-12-01",
+   "trades": 5,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-12-08",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-12-15",
+   "trades": 8,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-12-22",
+   "trades": 4,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2025-12-29",
+   "trades": 4,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-01-05",
+   "trades": 4,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-01-12",
+   "trades": 2,
+   "usd": -41.2,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-01-19",
+   "trades": 2,
+   "usd": -41.2,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-01-26",
+   "trades": 5,
+   "usd": -193.0,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-02-02",
+   "trades": 6,
+   "usd": -200.3,
+   "end": "account_stop"
+  },
+  {
+   "start": "2026-02-09",
+   "trades": 6,
+   "usd": -200.3,
+   "end": "account_stop"
+  },
+  {
+   "start": "2026-02-16",
+   "trades": 4,
+   "usd": -205.4,
+   "end": "account_stop"
+  },
+  {
+   "start": "2026-02-23",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-03-02",
+   "trades": 0,
+   "usd": 0.0,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-03-09",
+   "trades": 0,
+   "usd": 0.0,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-03-16",
+   "trades": 0,
+   "usd": 0.0,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-03-23",
+   "trades": 2,
+   "usd": 4.0,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-03-30",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-04-06",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-04-13",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-04-20",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-04-27",
+   "trades": 3,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-05-04",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-05-11",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-05-18",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-05-25",
+   "trades": 7,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-06-01",
+   "trades": 3,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-06-08",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-06-15",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-06-22",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-06-29",
+   "trades": 5,
+   "usd": -140.6,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-07-06",
+   "trades": 6,
+   "usd": -155.7,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-07-13",
+   "trades": 6,
+   "usd": -155.7,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-07-20",
+   "trades": 2,
+   "usd": -51.7,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-07-27",
+   "trades": 2,
+   "usd": -51.7,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-08-03",
+   "trades": 1,
+   "usd": -15.1,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-08-10",
+   "trades": 0,
+   "usd": 0.0,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-08-17",
+   "trades": 0,
+   "usd": 0.0,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-08-24",
+   "trades": 0,
+   "usd": 0.0,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-08-31",
+   "trades": 2,
+   "usd": -64.7,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-09-07",
+   "trades": 7,
+   "usd": -200.2,
+   "end": "account_stop"
+  },
+  {
+   "start": "2026-09-14",
+   "trades": 7,
+   "usd": -200.2,
+   "end": "account_stop"
+  },
+  {
+   "start": "2026-09-21",
+   "trades": 7,
+   "usd": -200.2,
+   "end": "account_stop"
+  },
+  {
+   "start": "2026-09-28",
+   "trades": 7,
+   "usd": -200.2,
+   "end": "account_stop"
+  },
+  {
+   "start": "2026-10-05",
+   "trades": 9,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-10-12",
+   "trades": 5,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-10-19",
+   "trades": 4,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-10-26",
+   "trades": 2,
+   "usd": 100.0,
+   "end": "account_target"
+  },
+  {
+   "start": "2026-11-02",
+   "trades": 2,
+   "usd": -82.6,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-11-09",
+   "trades": 2,
+   "usd": -82.6,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-11-16",
+   "trades": 5,
+   "usd": -153.4,
+   "end": "period_end"
+  },
+  {
+   "start": "2026-11-23",
+   "trades": 9,
+   "usd": -160.0,
+   "end": "period_end"
+  }
+ ]
+}
